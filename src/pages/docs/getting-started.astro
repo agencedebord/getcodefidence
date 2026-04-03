@@ -1,0 +1,172 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import CodeBlock from '../../components/CodeBlock.astro';
+---
+
+<DocsLayout
+  title="Getting Started"
+  description="Bootstrap your codefidence wiki in five phases, from initial scan to hook installation."
+  prev={{ href: '/docs/', label: 'Overview' }}
+  next={{ href: '/docs/when-to-use', label: 'When to Use' }}
+>
+  <h1 class="text-4xl font-bold mb-4" style="color: var(--text-primary);">Getting Started</h1>
+  <p class="text-lg mb-8 leading-relaxed" style="color: var(--text-secondary);">
+    Get from zero to a working wiki in about 25 minutes. Each phase builds on the previous one,
+    and you can stop at any point and resume later.
+  </p>
+
+  <!-- Prerequisites -->
+  <h2 class="text-2xl font-bold mb-4 mt-12" style="color: var(--text-primary);">Prerequisites</h2>
+  <p class="mb-4 leading-relaxed" style="color: var(--text-secondary);">
+    Install codefidence using your preferred package manager:
+  </p>
+  <CodeBlock code="$ npm install -g @agence-debord/codefidence" language="bash" />
+  <p class="mt-3 mb-4 leading-relaxed" style="color: var(--text-secondary);">Or via Homebrew:</p>
+  <CodeBlock code="$ brew install agencedebord/tap/codefidence" language="bash" />
+  <p class="mt-3 mb-4 leading-relaxed" style="color: var(--text-secondary);">Or build from source with Cargo:</p>
+  <CodeBlock code="$ cargo install codefidence" language="bash" />
+
+  <!-- Phase 1 -->
+  <h2 class="text-2xl font-bold mb-4 mt-12" style="color: var(--text-primary);">Phase 1: Bootstrap (5 min)</h2>
+  <p class="mb-4 leading-relaxed" style="color: var(--text-secondary);">
+    Run the init command with the <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">--scan</code> flag to create the
+    <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">.wiki/</code> directory and let codefidence discover your project's domains:
+  </p>
+  <CodeBlock code={`$ codefidence init --scan
+
+✔ Created .wiki/ directory
+✔ Scanned project structure
+✔ Discovered 4 domains: auth, billing, notifications, users
+✔ Generated domain notes with initial candidates`} language="bash" />
+  <p class="mt-4 mb-4 leading-relaxed" style="color: var(--text-secondary);">
+    This creates a <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">.wiki/</code> directory at the root of your project.
+    Each discovered domain gets its own YAML file with scaffolded notes.
+  </p>
+
+  <!-- Phase 2 -->
+  <h2 class="text-2xl font-bold mb-4 mt-12" style="color: var(--text-primary);">Phase 2: Generate and Review Candidates (10 min)</h2>
+  <p class="mb-4 leading-relaxed" style="color: var(--text-secondary);">
+    Run the candidate generator to have codefidence analyze your source code and propose memory items:
+  </p>
+  <CodeBlock code={`$ codefidence generate-candidates
+
+✔ Analyzed 47 files
+✔ Generated 12 candidate memory items
+✔ Written to .wiki/_candidates.md`} language="bash" />
+  <p class="mt-4 mb-4 leading-relaxed" style="color: var(--text-secondary);">
+    Open <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">_candidates.md</code> and review each proposed item.
+    Candidates are suggestions, not facts. Your job is to validate, adjust, or discard them.
+  </p>
+
+  <!-- Phase 3 -->
+  <h2 class="text-2xl font-bold mb-4 mt-12" style="color: var(--text-primary);">Phase 3: Curate First Memory Items (5 min)</h2>
+  <p class="mb-4 leading-relaxed" style="color: var(--text-secondary);">
+    Promote the best candidates into real memory items:
+  </p>
+  <CodeBlock code={`$ codefidence promote candidate-3
+✔ Promoted "Stripe webhook signature validation" to auth domain`} language="bash" />
+
+  <p class="mt-4 mb-4 leading-relaxed" style="color: var(--text-secondary);">
+    Focus on items that match these types:
+  </p>
+
+  <div class="overflow-x-auto mb-6">
+    <table class="w-full text-sm">
+      <thead>
+        <tr style="background-color: var(--bg-tertiary);">
+          <th class="text-left px-4 py-2 font-semibold" style="color: var(--text-primary);">Type</th>
+          <th class="text-left px-4 py-2 font-semibold" style="color: var(--text-primary);">What it captures</th>
+          <th class="text-left px-4 py-2 font-semibold" style="color: var(--text-primary);">Example</th>
+        </tr>
+      </thead>
+      <tbody style="color: var(--text-secondary);">
+        <tr class="border-t border-[var(--border)]">
+          <td class="px-4 py-2"><code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">exception</code></td>
+          <td class="px-4 py-2">The most dangerous gotchas</td>
+          <td class="px-4 py-2">"Never call processPayment twice for the same order"</td>
+        </tr>
+        <tr class="border-t border-[var(--border)]">
+          <td class="px-4 py-2"><code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">decision</code></td>
+          <td class="px-4 py-2">Architectural choices and their rationale</td>
+          <td class="px-4 py-2">"We use event sourcing for the billing domain because..."</td>
+        </tr>
+        <tr class="border-t border-[var(--border)]">
+          <td class="px-4 py-2"><code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">business_rule</code></td>
+          <td class="px-4 py-2">Domain logic that is not obvious from the code</td>
+          <td class="px-4 py-2">"Free-tier users get 3 projects max, enforced in ProjectService"</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Phase 4 -->
+  <h2 class="text-2xl font-bold mb-4 mt-12" style="color: var(--text-primary);">Phase 4: Verify the Loop (2 min)</h2>
+  <p class="mb-4 leading-relaxed" style="color: var(--text-secondary);">
+    Test that the read-write-check cycle works. These are the three core commands you will use daily:
+  </p>
+  <CodeBlock code={`# Surface context before editing a file
+$ codefidence context src/billing/checkout.ts
+
+# After making changes, check your diff against the wiki
+$ codefidence check-diff
+
+# Validate all memory items are still consistent
+$ codefidence validate`} language="bash" />
+
+  <!-- Phase 5 -->
+  <h2 class="text-2xl font-bold mb-4 mt-12" style="color: var(--text-primary);">Phase 5: Install Hooks (optional)</h2>
+  <p class="mb-4 leading-relaxed" style="color: var(--text-secondary);">
+    If you use Claude Code, install the hooks so context is surfaced automatically:
+  </p>
+  <CodeBlock code={`$ codefidence init --hooks
+
+✔ Installed PreToolUse hook (context --hook)
+✔ Installed PostToolUse hook (detect-drift --hook)
+✔ Patched CLAUDE.md with wiki instructions`} language="bash" />
+  <p class="mt-4 mb-4 leading-relaxed" style="color: var(--text-secondary);">
+    With hooks installed, the <strong>PreToolUse</strong> hook runs
+    <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">context --hook</code> before every file edit,
+    and the <strong>PostToolUse</strong> hook runs
+    <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">detect-drift --hook</code> after every file write.
+  </p>
+
+  <!-- What NOT to do first -->
+  <h2 class="text-2xl font-bold mb-4 mt-12" style="color: var(--text-primary);">What NOT to Do First</h2>
+  <ul class="list-disc pl-6 mb-4 space-y-2" style="color: var(--text-secondary);">
+    <li>Don't try to document everything at once. Start with 3-5 memory items in one domain.</li>
+    <li>Don't install hooks before you have useful items. Hooks with an empty wiki add noise.</li>
+    <li>Don't skip the review step. Candidates generated from code analysis may contain inaccuracies.</li>
+    <li>Don't treat the wiki as a source of truth. If the wiki contradicts the code, the code wins.</li>
+  </ul>
+
+  <!-- Recommended pace -->
+  <h2 class="text-2xl font-bold mb-4 mt-12" style="color: var(--text-primary);">Recommended Pace</h2>
+  <div class="overflow-x-auto mb-6">
+    <table class="w-full text-sm">
+      <thead>
+        <tr style="background-color: var(--bg-tertiary);">
+          <th class="text-left px-4 py-2 font-semibold" style="color: var(--text-primary);">Week</th>
+          <th class="text-left px-4 py-2 font-semibold" style="color: var(--text-primary);">Goal</th>
+        </tr>
+      </thead>
+      <tbody style="color: var(--text-secondary);">
+        <tr class="border-t border-[var(--border)]">
+          <td class="px-4 py-2 font-medium">Week 1</td>
+          <td class="px-4 py-2">Init + scan. Promote 3-5 items in your most critical domain.</td>
+        </tr>
+        <tr class="border-t border-[var(--border)]">
+          <td class="px-4 py-2 font-medium">Week 2</td>
+          <td class="px-4 py-2">Add a second domain. Run <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">check-diff</code> on every PR.</td>
+        </tr>
+        <tr class="border-t border-[var(--border)]">
+          <td class="px-4 py-2 font-medium">Week 3</td>
+          <td class="px-4 py-2">Install hooks if using Claude Code. Start confirming items from code reviews.</td>
+        </tr>
+        <tr class="border-t border-[var(--border)]">
+          <td class="px-4 py-2 font-medium">Week 4+</td>
+          <td class="px-4 py-2">Organic growth. Add items as you discover new knowledge during development.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</DocsLayout>

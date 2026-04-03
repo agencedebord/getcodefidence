@@ -1,0 +1,139 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import CodeBlock from '../../components/CodeBlock.astro';
+---
+
+<DocsLayout
+  title="Configuration"
+  description="Configure codefidence with config.toml options for staleness, indexing, and language."
+  prev={{ href: '/docs/claude-code', label: 'Claude Code' }}
+  next={{ href: '/docs/team-workflow', label: 'Team Workflow' }}
+>
+  <h1 class="text-4xl font-bold mb-4" style="color: var(--text-primary);">Configuration</h1>
+  <p class="text-lg mb-8 leading-relaxed" style="color: var(--text-secondary);">
+    codefidence is configured through a single TOML file at
+    <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">.wiki/config.toml</code>.
+    All settings have sensible defaults, so you only need to configure what you want to change.
+  </p>
+
+  <!-- Config file -->
+  <h2 class="text-2xl font-bold mb-4 mt-12" style="color: var(--text-primary);">Configuration File</h2>
+  <p class="mb-4 leading-relaxed" style="color: var(--text-secondary);">
+    The config file is created automatically when you run
+    <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">codefidence init</code>.
+    Here is a full example with all available options:
+  </p>
+  <CodeBlock code={`# .wiki/config.toml
+
+# Number of days before a memory item is considered stale
+staleness_days = 30
+
+# Automatically index new files when scanning
+auto_index = true
+
+# Output language for CLI messages and generated content
+# Supported: "en", "fr"
+language = "en"`} language="bash" filename=".wiki/config.toml" />
+
+  <!-- Options reference -->
+  <h2 class="text-2xl font-bold mb-4 mt-12" style="color: var(--text-primary);">Options Reference</h2>
+
+  <!-- staleness_days -->
+  <h3 class="text-xl font-semibold mb-3 mt-8" style="color: var(--text-primary);">staleness_days</h3>
+  <div class="overflow-x-auto mb-6">
+    <table class="w-full text-sm">
+      <tbody style="color: var(--text-secondary);">
+        <tr class="border-t border-[var(--border)]">
+          <td class="px-4 py-2 font-medium" style="color: var(--text-primary); width: 140px;">Type</td>
+          <td class="px-4 py-2">Integer</td>
+        </tr>
+        <tr class="border-t border-[var(--border)]">
+          <td class="px-4 py-2 font-medium" style="color: var(--text-primary);">Default</td>
+          <td class="px-4 py-2"><code class="font-mono text-xs">30</code></td>
+        </tr>
+        <tr class="border-t border-[var(--border)]">
+          <td class="px-4 py-2 font-medium" style="color: var(--text-primary);">Description</td>
+          <td class="px-4 py-2">
+            Number of days after the last update before a memory item is flagged as stale by the
+            <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">validate</code> command.
+            Stale items are candidates for review: they may still be accurate, or they may need updating.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="mb-4 leading-relaxed" style="color: var(--text-secondary);">
+    Set a shorter value (e.g., 14) for fast-moving codebases, or a longer one (e.g., 90) for stable
+    projects where the code does not change often.
+  </p>
+
+  <!-- auto_index -->
+  <h3 class="text-xl font-semibold mb-3 mt-8" style="color: var(--text-primary);">auto_index</h3>
+  <div class="overflow-x-auto mb-6">
+    <table class="w-full text-sm">
+      <tbody style="color: var(--text-secondary);">
+        <tr class="border-t border-[var(--border)]">
+          <td class="px-4 py-2 font-medium" style="color: var(--text-primary); width: 140px;">Type</td>
+          <td class="px-4 py-2">Boolean</td>
+        </tr>
+        <tr class="border-t border-[var(--border)]">
+          <td class="px-4 py-2 font-medium" style="color: var(--text-primary);">Default</td>
+          <td class="px-4 py-2"><code class="font-mono text-xs">true</code></td>
+        </tr>
+        <tr class="border-t border-[var(--border)]">
+          <td class="px-4 py-2 font-medium" style="color: var(--text-primary);">Description</td>
+          <td class="px-4 py-2">
+            When enabled, new files discovered during scans are automatically added to the domain index.
+            Disable this if you want full manual control over which files are tracked.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- language -->
+  <h3 class="text-xl font-semibold mb-3 mt-8" style="color: var(--text-primary);">language</h3>
+  <div class="overflow-x-auto mb-6">
+    <table class="w-full text-sm">
+      <tbody style="color: var(--text-secondary);">
+        <tr class="border-t border-[var(--border)]">
+          <td class="px-4 py-2 font-medium" style="color: var(--text-primary); width: 140px;">Type</td>
+          <td class="px-4 py-2">String</td>
+        </tr>
+        <tr class="border-t border-[var(--border)]">
+          <td class="px-4 py-2 font-medium" style="color: var(--text-primary);">Default</td>
+          <td class="px-4 py-2"><code class="font-mono text-xs">"en"</code></td>
+        </tr>
+        <tr class="border-t border-[var(--border)]">
+          <td class="px-4 py-2 font-medium" style="color: var(--text-primary);">Supported</td>
+          <td class="px-4 py-2"><code class="font-mono text-xs">"en"</code>, <code class="font-mono text-xs">"fr"</code></td>
+        </tr>
+        <tr class="border-t border-[var(--border)]">
+          <td class="px-4 py-2 font-medium" style="color: var(--text-primary);">Description</td>
+          <td class="px-4 py-2">
+            Language for CLI output messages and generated content (domain note scaffolding, candidate
+            descriptions). Memory item titles and bodies are always written in whatever language you choose.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Example configs -->
+  <h2 class="text-2xl font-bold mb-4 mt-12" style="color: var(--text-primary);">Example Configurations</h2>
+
+  <h3 class="text-xl font-semibold mb-3 mt-8" style="color: var(--text-primary);">Fast-moving startup</h3>
+  <CodeBlock code={`staleness_days = 14
+auto_index = true
+language = "en"`} language="bash" filename=".wiki/config.toml" />
+
+  <h3 class="text-xl font-semibold mb-3 mt-8" style="color: var(--text-primary);">Stable enterprise project</h3>
+  <CodeBlock code={`staleness_days = 90
+auto_index = false
+language = "en"`} language="bash" filename=".wiki/config.toml" />
+
+  <h3 class="text-xl font-semibold mb-3 mt-8" style="color: var(--text-primary);">French-speaking team</h3>
+  <CodeBlock code={`staleness_days = 30
+auto_index = true
+language = "fr"`} language="bash" filename=".wiki/config.toml" />
+</DocsLayout>

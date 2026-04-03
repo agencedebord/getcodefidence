@@ -1,0 +1,81 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+---
+
+<DocsLayout
+  title="Documentation"
+  description="Learn how to use codefidence to build and maintain structured memory items for your codebase."
+  next={{ href: '/docs/getting-started', label: 'Getting Started' }}
+>
+  <h1 class="text-4xl font-bold mb-4" style="color: var(--text-primary);">Documentation</h1>
+  <p class="text-lg mb-8 leading-relaxed" style="color: var(--text-secondary);">
+    codefidence captures what your team knows about your codebase as structured memory items.
+    These items surface context before you edit and check decisions after you diff, keeping
+    AI assistants and developers aligned with how the system actually works.
+  </p>
+
+  <div class="grid sm:grid-cols-2 gap-4 mb-8">
+    <!-- Getting Started -->
+    <a href="/docs/getting-started" class="group block p-5 rounded-lg border border-[var(--border)] transition-all duration-200 hover:border-[var(--accent)]" style="background-color: var(--bg-card);">
+      <div class="flex items-center gap-3 mb-2">
+        <span class="text-lg">🚀</span>
+        <h3 class="text-base font-semibold" style="color: var(--text-primary);">Getting Started</h3>
+      </div>
+      <p class="text-sm" style="color: var(--text-secondary);">Bootstrap your wiki in 5 phases, from init to hooks.</p>
+    </a>
+
+    <!-- When to Use -->
+    <a href="/docs/when-to-use" class="group block p-5 rounded-lg border border-[var(--border)] transition-all duration-200 hover:border-[var(--accent)]" style="background-color: var(--bg-card);">
+      <div class="flex items-center gap-3 mb-2">
+        <span class="text-lg">🎯</span>
+        <h3 class="text-base font-semibold" style="color: var(--text-primary);">When to Use</h3>
+      </div>
+      <p class="text-sm" style="color: var(--text-secondary);">Understand where codefidence shines and where it may not be needed.</p>
+    </a>
+
+    <!-- Memory Items -->
+    <a href="/docs/memory-items" class="group block p-5 rounded-lg border border-[var(--border)] transition-all duration-200 hover:border-[var(--accent)]" style="background-color: var(--bg-card);">
+      <div class="flex items-center gap-3 mb-2">
+        <span class="text-lg">📝</span>
+        <h3 class="text-base font-semibold" style="color: var(--text-primary);">Memory Items</h3>
+      </div>
+      <p class="text-sm" style="color: var(--text-secondary);">Types, confidence levels, sources, and the YAML format in depth.</p>
+    </a>
+
+    <!-- Commands -->
+    <a href="/docs/commands" class="group block p-5 rounded-lg border border-[var(--border)] transition-all duration-200 hover:border-[var(--accent)]" style="background-color: var(--bg-card);">
+      <div class="flex items-center gap-3 mb-2">
+        <span class="text-lg">⚡</span>
+        <h3 class="text-base font-semibold" style="color: var(--text-primary);">Commands</h3>
+      </div>
+      <p class="text-sm" style="color: var(--text-secondary);">Full CLI reference for every codefidence command.</p>
+    </a>
+
+    <!-- Claude Code -->
+    <a href="/docs/claude-code" class="group block p-5 rounded-lg border border-[var(--border)] transition-all duration-200 hover:border-[var(--accent)]" style="background-color: var(--bg-card);">
+      <div class="flex items-center gap-3 mb-2">
+        <span class="text-lg">🤖</span>
+        <h3 class="text-base font-semibold" style="color: var(--text-primary);">Claude Code</h3>
+      </div>
+      <p class="text-sm" style="color: var(--text-secondary);">Hooks, CLAUDE.md patching, and full integration setup.</p>
+    </a>
+
+    <!-- Configuration -->
+    <a href="/docs/configuration" class="group block p-5 rounded-lg border border-[var(--border)] transition-all duration-200 hover:border-[var(--accent)]" style="background-color: var(--bg-card);">
+      <div class="flex items-center gap-3 mb-2">
+        <span class="text-lg">⚙️</span>
+        <h3 class="text-base font-semibold" style="color: var(--text-primary);">Configuration</h3>
+      </div>
+      <p class="text-sm" style="color: var(--text-secondary);">Customize codefidence via config.toml options.</p>
+    </a>
+
+    <!-- Team Workflow -->
+    <a href="/docs/team-workflow" class="group block p-5 rounded-lg border border-[var(--border)] transition-all duration-200 hover:border-[var(--accent)]" style="background-color: var(--bg-card);">
+      <div class="flex items-center gap-3 mb-2">
+        <span class="text-lg">👥</span>
+        <h3 class="text-base font-semibold" style="color: var(--text-primary);">Team Workflow</h3>
+      </div>
+      <p class="text-sm" style="color: var(--text-secondary);">Ownership, PR conventions, CI setup, and preventing wiki debt.</p>
+    </a>
+  </div>
+</DocsLayout>

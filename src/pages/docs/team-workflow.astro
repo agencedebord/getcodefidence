@@ -1,0 +1,171 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import CodeBlock from '../../components/CodeBlock.astro';
+---
+
+<DocsLayout
+  title="Team Workflow"
+  description="How teams collaborate on the codefidence wiki: ownership, PR conventions, CI, and preventing wiki debt."
+  prev={{ href: '/docs/configuration', label: 'Configuration' }}
+>
+  <h1 class="text-4xl font-bold mb-4" style="color: var(--text-primary);">Team Workflow</h1>
+  <p class="text-lg mb-8 leading-relaxed" style="color: var(--text-secondary);">
+    The wiki works best when the whole team maintains it. This guide covers ownership conventions,
+    PR workflow, conflict resolution, and how to keep the wiki healthy over time.
+  </p>
+
+  <!-- Who maintains the wiki -->
+  <h2 class="text-2xl font-bold mb-4 mt-12" style="color: var(--text-primary);">Who Maintains the Wiki</h2>
+  <p class="mb-4 leading-relaxed" style="color: var(--text-secondary);">
+    Everyone on the team contributes, following domain ownership. The person who knows a domain best
+    is responsible for reviewing changes to that domain's memory items. In practice:
+  </p>
+  <ul class="list-disc pl-6 mb-4 space-y-2" style="color: var(--text-secondary);">
+    <li>The developer who discovers a new exception or business rule adds it as a memory item.</li>
+    <li>The domain expert confirms items during code review.</li>
+    <li>Anyone can deprecate items they know are outdated.</li>
+    <li>There is no single "wiki maintainer" role. Ownership is distributed.</li>
+  </ul>
+
+  <!-- PR conventions -->
+  <h2 class="text-2xl font-bold mb-4 mt-12" style="color: var(--text-primary);">PR Conventions</h2>
+  <p class="mb-4 leading-relaxed" style="color: var(--text-secondary);">
+    When a PR includes wiki changes, follow these conventions to keep reviews smooth:
+  </p>
+  <div class="overflow-x-auto mb-6">
+    <table class="w-full text-sm">
+      <thead>
+        <tr style="background-color: var(--bg-tertiary);">
+          <th class="text-left px-4 py-2 font-semibold" style="color: var(--text-primary);">Situation</th>
+          <th class="text-left px-4 py-2 font-semibold" style="color: var(--text-primary);">Convention</th>
+        </tr>
+      </thead>
+      <tbody style="color: var(--text-secondary);">
+        <tr class="border-t border-[var(--border)]">
+          <td class="px-4 py-2">Adding a new memory item</td>
+          <td class="px-4 py-2">Include in the same PR as the code change that motivated it. Tag the domain expert as reviewer.</td>
+        </tr>
+        <tr class="border-t border-[var(--border)]">
+          <td class="px-4 py-2">Updating an existing item</td>
+          <td class="px-4 py-2">Explain why in the PR description. Link to the code change that invalidated the previous version.</td>
+        </tr>
+        <tr class="border-t border-[var(--border)]">
+          <td class="px-4 py-2">Deprecating an item</td>
+          <td class="px-4 py-2">Deprecate in the same PR that removes or changes the related code. Never delete items, deprecate them.</td>
+        </tr>
+        <tr class="border-t border-[var(--border)]">
+          <td class="px-4 py-2">Wiki-only changes</td>
+          <td class="px-4 py-2">Separate PR with a <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">wiki:</code> prefix in the title (e.g., "wiki: confirm billing items").</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- When to promote/confirm/deprecate -->
+  <h2 class="text-2xl font-bold mb-4 mt-12" style="color: var(--text-primary);">When to Promote, Confirm, Deprecate</h2>
+  <div class="overflow-x-auto mb-6">
+    <table class="w-full text-sm">
+      <thead>
+        <tr style="background-color: var(--bg-tertiary);">
+          <th class="text-left px-4 py-2 font-semibold" style="color: var(--text-primary);">Action</th>
+          <th class="text-left px-4 py-2 font-semibold" style="color: var(--text-primary);">When</th>
+        </tr>
+      </thead>
+      <tbody style="color: var(--text-secondary);">
+        <tr class="border-t border-[var(--border)]">
+          <td class="px-4 py-2 font-medium"><code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">promote</code></td>
+          <td class="px-4 py-2">A candidate looks accurate and useful. You have verified it against the code.</td>
+        </tr>
+        <tr class="border-t border-[var(--border)]">
+          <td class="px-4 py-2 font-medium"><code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">confirm</code></td>
+          <td class="px-4 py-2">During code review, you verified that an item is still accurate. Especially useful for items at <code class="font-mono text-xs">seen-in-code</code> or <code class="font-mono text-xs">inferred</code> confidence.</td>
+        </tr>
+        <tr class="border-t border-[var(--border)]">
+          <td class="px-4 py-2 font-medium"><code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">deprecate</code></td>
+          <td class="px-4 py-2">The code changed and the item is no longer relevant. The exception was fixed, the rule was removed, or the decision was reversed.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Handling merge conflicts -->
+  <h2 class="text-2xl font-bold mb-4 mt-12" style="color: var(--text-primary);">Handling Merge Conflicts in .wiki/</h2>
+  <p class="mb-4 leading-relaxed" style="color: var(--text-secondary);">
+    Since <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">.wiki/</code> files are YAML, merge conflicts are usually straightforward:
+  </p>
+  <ul class="list-disc pl-6 mb-4 space-y-2" style="color: var(--text-secondary);">
+    <li><strong style="color: var(--text-primary);">Two new items added to the same domain</strong> &mdash; keep both, ensure unique IDs.</li>
+    <li><strong style="color: var(--text-primary);">Same item updated by two people</strong> &mdash; take the most recent or most accurate version. Check dates.</li>
+    <li><strong style="color: var(--text-primary);">One branch deprecates, another updates</strong> &mdash; check which is correct against the current code.</li>
+  </ul>
+  <p class="mb-4 leading-relaxed" style="color: var(--text-secondary);">
+    After resolving conflicts, always run
+    <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">codefidence validate</code>
+    to ensure the YAML is valid and all items are consistent.
+  </p>
+
+  <!-- Preventing wiki debt -->
+  <h2 class="text-2xl font-bold mb-4 mt-12" style="color: var(--text-primary);">Preventing Wiki Debt</h2>
+  <p class="mb-4 leading-relaxed" style="color: var(--text-secondary);">
+    Wiki debt is when memory items drift out of sync with the code. Prevention is easier than cleanup:
+  </p>
+  <ul class="list-disc pl-6 mb-4 space-y-2" style="color: var(--text-secondary);">
+    <li>
+      <strong style="color: var(--text-primary);">Run validate in CI</strong> &mdash;
+      catch stale or broken items before they merge.
+    </li>
+    <li>
+      <strong style="color: var(--text-primary);">Keep items concrete</strong> &mdash;
+      "Never call X without Y" is better than "Be careful with X". Vague items rot faster.
+    </li>
+    <li>
+      <strong style="color: var(--text-primary);">Deprecate, don't delete</strong> &mdash;
+      deprecated items serve as historical context. Deletion loses that context permanently.
+    </li>
+    <li>
+      <strong style="color: var(--text-primary);">Review stale items weekly</strong> &mdash;
+      run <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">codefidence validate</code> once a week and
+      either confirm or deprecate flagged items.
+    </li>
+  </ul>
+
+  <!-- Minimal CI setup -->
+  <h2 class="text-2xl font-bold mb-4 mt-12" style="color: var(--text-primary);">Minimal CI Setup</h2>
+  <p class="mb-4 leading-relaxed" style="color: var(--text-secondary);">
+    Add wiki validation to your CI pipeline so broken or stale items block merges:
+  </p>
+
+  <h3 class="text-xl font-semibold mb-3 mt-8" style="color: var(--text-primary);">GitHub Actions</h3>
+  <CodeBlock code={`name: Wiki Validation
+on: [pull_request]
+
+jobs:
+  wiki-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install codefidence
+        run: npm install -g @agence-debord/codefidence
+      - name: Validate wiki
+        run: codefidence validate --strict
+      - name: Check diff against wiki
+        run: codefidence check-diff --pr-comment`} language="yaml" filename=".github/workflows/wiki.yml" />
+
+  <h3 class="text-xl font-semibold mb-3 mt-8" style="color: var(--text-primary);">GitLab CI</h3>
+  <CodeBlock code={`wiki-validation:
+  stage: test
+  script:
+    - npm install -g @agence-debord/codefidence
+    - codefidence validate --strict
+    - codefidence check-diff --pr-comment
+  only:
+    - merge_requests`} language="yaml" filename=".gitlab-ci.yml" />
+
+  <p class="mt-4 mb-4 leading-relaxed" style="color: var(--text-secondary);">
+    The <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">--strict</code> flag makes
+    <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">validate</code> exit with a non-zero code
+    if any items are invalid or stale, which fails the CI job. The
+    <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">--pr-comment</code> flag formats
+    <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">check-diff</code> output as GitHub PR comment markdown (silent when sensitivity is low).
+  </p>
+</DocsLayout>

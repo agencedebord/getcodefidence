@@ -1,0 +1,104 @@
+---
+const currentYear = new Date().getFullYear();
+
+const productLinks = [
+  { href: '/#features', label: 'Features' },
+  { href: '/#installation', label: 'Installation' },
+  { href: '/#commands', label: 'Commands' },
+  { href: '/#how-it-works', label: 'How It Works' },
+];
+
+const docsLinks = [
+  { href: '/docs/', label: 'Overview' },
+  { href: '/docs/getting-started', label: 'Getting Started' },
+  { href: '/docs/memory-items', label: 'Memory Items' },
+  { href: '/docs/commands', label: 'Command Reference' },
+];
+
+const communityLinks = [
+  { href: 'https://github.com/agencedebord/codefidence', label: 'GitHub', external: true },
+  { href: 'https://www.npmjs.com/package/@agence-debord/codefidence', label: 'npm', external: true },
+  { href: 'https://crates.io/crates/codefidence', label: 'crates.io', external: true },
+];
+---
+
+<footer class="border-t border-[var(--border)]" style="background-color: var(--bg-secondary);">
+  <div class="container-narrow section-padding">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
+      <!-- Brand -->
+      <div class="sm:col-span-2 lg:col-span-1">
+        <a href="/" class="font-mono font-bold text-lg text-[var(--text-primary)]">
+          <span class="text-[var(--accent)]">&lt;</span>codefidence<span class="text-[var(--accent)]">/&gt;</span>
+        </a>
+        <p class="mt-3 text-sm text-[var(--text-secondary)] leading-relaxed">
+          Structured memory items that surface context before you edit and check decisions after you diff.
+        </p>
+      </div>
+
+      <!-- Product -->
+      <div>
+        <h3 class="text-sm font-semibold text-[var(--text-primary)] mb-4">Product</h3>
+        <ul class="space-y-2">
+          {productLinks.map(link => (
+            <li>
+              <a href={link.href} class="text-sm text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Docs -->
+      <div>
+        <h3 class="text-sm font-semibold text-[var(--text-primary)] mb-4">Documentation</h3>
+        <ul class="space-y-2">
+          {docsLinks.map(link => (
+            <li>
+              <a href={link.href} class="text-sm text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Community -->
+      <div>
+        <h3 class="text-sm font-semibold text-[var(--text-primary)] mb-4">Community</h3>
+        <ul class="space-y-2">
+          {communityLinks.map(link => (
+            <li>
+              <a
+                href={link.href}
+                target={link.external ? '_blank' : undefined}
+                rel={link.external ? 'noopener noreferrer' : undefined}
+                class="text-sm text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors inline-flex items-center gap-1"
+              >
+                {link.label}
+                {link.external && (
+                  <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                )}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="mt-12 pt-6 border-t border-[var(--border)] flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--accent-glow)] text-[var(--accent)]">
+          MIT / Apache-2.0
+        </span>
+        <span class="text-xs text-[var(--text-tertiary)]">v0.4.1</span>
+      </div>
+      <p class="text-xs text-[var(--text-tertiary)]">
+        &copy; {currentYear} codefidence contributors. Built with Astro.
+      </p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,79 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+---
+
+<DocsLayout
+  title="When to Use"
+  description="Understand where codefidence works best and where it may not be the right fit."
+  prev={{ href: '/docs/getting-started', label: 'Getting Started' }}
+  next={{ href: '/docs/memory-items', label: 'Memory Items' }}
+>
+  <h1 class="text-4xl font-bold mb-4" style="color: var(--text-primary);">When to Use codefidence</h1>
+  <p class="text-lg mb-8 leading-relaxed" style="color: var(--text-secondary);">
+    codefidence is not for every project. It shines in specific contexts where implicit knowledge
+    causes real problems. Here is an honest guide to help you decide.
+  </p>
+
+  <!-- Works well -->
+  <h2 class="text-2xl font-bold mb-4 mt-12" style="color: var(--text-primary);">When It Works Well</h2>
+  <ul class="list-disc pl-6 mb-4 space-y-2" style="color: var(--text-secondary);">
+    <li>
+      <strong style="color: var(--text-primary);">TypeScript/JavaScript backends with business logic</strong> &mdash;
+      services, APIs, and domain layers where the "why" behind code is not obvious from reading it.
+    </li>
+    <li>
+      <strong style="color: var(--text-primary);">Undocumented exceptions and gotchas</strong> &mdash;
+      the kind of knowledge that lives in one developer's head or in a Slack thread from 2022.
+    </li>
+    <li>
+      <strong style="color: var(--text-primary);">Teams using AI coding assistants</strong> &mdash;
+      AI assistants make more mistakes when they lack context about edge cases and business rules.
+      codefidence feeds them that context automatically.
+    </li>
+    <li>
+      <strong style="color: var(--text-primary);">Repos with 10-100+ files</strong> &mdash;
+      large enough that no one person knows every corner, small enough that the wiki stays manageable.
+    </li>
+  </ul>
+
+  <!-- Less useful -->
+  <h2 class="text-2xl font-bold mb-4 mt-12" style="color: var(--text-primary);">When It Is Less Useful</h2>
+  <ul class="list-disc pl-6 mb-4 space-y-2" style="color: var(--text-secondary);">
+    <li>
+      <strong style="color: var(--text-primary);">Very small projects</strong> &mdash;
+      if the whole codebase fits in one context window, there is little implicit knowledge to capture.
+    </li>
+    <li>
+      <strong style="color: var(--text-primary);">Pure UI / CSS work</strong> &mdash;
+      codefidence is designed for logic and business rules, not visual layout. Memory items about
+      "the button should be blue" are not useful.
+    </li>
+    <li>
+      <strong style="color: var(--text-primary);">Greenfield projects</strong> &mdash;
+      at the very start of a project, there are no hidden exceptions yet. Wait until you have
+      accumulated some tribal knowledge before introducing codefidence.
+    </li>
+    <li>
+      <strong style="color: var(--text-primary);">Teams with thorough ADRs</strong> &mdash;
+      if your team already maintains detailed Architecture Decision Records and keeps them up-to-date,
+      codefidence may overlap with your existing process.
+    </li>
+  </ul>
+
+  <!-- Best fit -->
+  <h2 class="text-2xl font-bold mb-4 mt-12" style="color: var(--text-primary);">The Best Fit</h2>
+  <div class="p-5 rounded-lg border border-[var(--border)] mb-6" style="background-color: var(--bg-card);">
+    <p class="leading-relaxed" style="color: var(--text-secondary);">
+      The ideal codefidence user is a <strong style="color: var(--text-primary);">TypeScript backend team of 2-5 developers</strong>,
+      with <strong style="color: var(--text-primary);">some legacy code</strong> that carries implicit decisions,
+      using an <strong style="color: var(--text-primary);">AI coding assistant</strong> (Claude Code, Copilot, Cursor)
+      and wanting to reduce the mistakes AI makes when it does not understand the domain.
+    </p>
+  </div>
+
+  <p class="mb-4 leading-relaxed" style="color: var(--text-secondary);">
+    If that sounds like your team, start with the
+    <a href="/docs/getting-started" class="text-[var(--accent)] hover:underline">Getting Started guide</a>.
+    You can have a working wiki in under 30 minutes.
+  </p>
+</DocsLayout>

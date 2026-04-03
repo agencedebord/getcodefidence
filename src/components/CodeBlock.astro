@@ -1,0 +1,89 @@
+---
+import CopyButton from './CopyButton.astro';
+
+interface Props {
+  code: string;
+  language?: string;
+  filename?: string;
+}
+
+const { code, language, filename } = Astro.props;
+const label = filename || language || '';
+
+// Hardcoded colors for always-dark code blocks (independent of theme)
+// bg #1a2740 is distinct from both dark page (#0B1120) and light page (#fff)
+const C = {
+  bg: '#1a2740',        // code block background — distinct from dark page bg
+  border: '#3b5068',    // visible border
+  dimmed: '#8a96af',    // muted gray for prompts/comments
+  text: '#cbd5e1',      // default text — bright and readable (~7:1 on #1a2740)
+  accent: '#22d3ee',    // highlighted commands
+  string: '#a5d6a7',    // string values
+};
+
+function highlightCode(code: string, lang?: string): string {
+  const escaped = code
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+
+  if (lang === 'bash' || lang === 'shell') {
+    return escaped
+      .split('\n')
+      .map(line => {
+        if (line.startsWith('$ ')) {
+          return `<span style="color:${C.dimmed}">$ </span><span style="color:${C.accent}">${line.slice(2)}</span>`;
+        }
+        if (line.match(/^\s*#/)) {
+          return `<span style="color:${C.dimmed}">${line}</span>`;
+        }
+        return `<span style="color:${C.text}">${line}</span>`;
+      })
+      .join('\n');
+  }
+
+  if (lang === 'json') {
+    // Process line by line to avoid regex conflicts
+    return escaped
+      .split('\n')
+      .map(line => {
+        const trimmed = line.trim();
+        // Comment lines (// or #)
+        if (trimmed.startsWith('//') || trimmed.startsWith('#')) {
+          return `<span style="color:${C.dimmed}">${line}</span>`;
+        }
+        // Key-value with string value: "key": "value"
+        const kvMatch = line.match(/^(\s*)"([^"]+)"(\s*:\s*)"([^"]*)"(.*)$/);
+        if (kvMatch) {
+          return `${kvMatch[1]}<span style="color:${C.accent}">"${kvMatch[2]}"</span>${kvMatch[3]}<span style="color:${C.string}">"${kvMatch[4]}"</span><span style="color:${C.text}">${kvMatch[5]}</span>`;
+        }
+        // Key-value with non-string value: "key": [value]
+        const keyMatch = line.match(/^(\s*)"([^"]+)"(\s*:.*)$/);
+        if (keyMatch) {
+          return `${keyMatch[1]}<span style="color:${C.accent}">"${keyMatch[2]}"</span><span style="color:${C.text}">${keyMatch[3]}</span>`;
+        }
+        return `<span style="color:${C.text}">${line}</span>`;
+      })
+      .join('\n');
+  }
+
+  // Default: wrap everything in text color
+  return escaped
+    .split('\n')
+    .map(line => `<span style="color:${C.text}">${line}</span>`)
+    .join('\n');
+}
+---
+
+<div class="code-block rounded-lg overflow-hidden" style={`background-color: ${C.bg}; border: 1px solid ${C.border};`}>
+  <div class="code-block-header flex items-center justify-between px-4 py-2" style={`border-bottom: 1px solid ${C.border}; background-color: ${C.bg};`}>
+    {label && <span class="text-xs font-mono" style={`color: ${C.dimmed};`}>{label}</span>}
+    {!label && <span></span>}
+    <CopyButton text={code} />
+  </div>
+  <pre class="overflow-x-auto p-4 m-0" style={`color: ${C.text};`}><code class="text-sm font-mono leading-relaxed" style={`color: ${C.text};`} set:html={highlightCode(code, language)} /></pre>
+</div>
+
+<style>
+  /* Background now set via inline style using C.bg */
+</style>

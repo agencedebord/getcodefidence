@@ -1,0 +1,440 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import HeroTerminal from '../components/HeroTerminal.astro';
+import Badge from '../components/Badge.astro';
+import FeatureCard from '../components/FeatureCard.astro';
+import FlowDiagram from '../components/FlowDiagram.astro';
+import CodeBlock from '../components/CodeBlock.astro';
+import { features } from '../data/features';
+import { commandGroups } from '../data/commands';
+import { installMethods, setupSteps } from '../data/installation';
+---
+
+<BaseLayout title="codefidence - Stop AI from breaking your intentional code">
+  <Header />
+
+  <main class="pt-16">
+    <!-- ============================================
+         HERO SECTION
+         ============================================ -->
+    <section class="relative overflow-hidden" style="background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);">
+      <!-- Subtle grid pattern -->
+      <div class="absolute inset-0 opacity-30" style="background-image: radial-gradient(var(--border) 1px, transparent 1px); background-size: 32px 32px;"></div>
+
+      <div class="relative container-narrow py-20 md:py-28 lg:py-36">
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <!-- Left: Copy -->
+          <div>
+            <div class="flex flex-wrap items-center gap-3 mb-6">
+              <Badge text="Open Source" variant="accent" />
+              <Badge text="MIT / Apache-2.0" />
+              <Badge text="v0.4.1" />
+            </div>
+
+            <h1 class="text-4xl md:text-5xl lg:text-[3.5rem] font-bold leading-tight mb-6" style="color: var(--text-primary);">
+              Stop AI from breaking your <span style="color: var(--accent);">intentional code</span>
+            </h1>
+
+            <p class="text-lg md:text-xl leading-relaxed mb-8" style="color: var(--text-secondary);">
+              Structured memory items that surface context before you edit and check decisions after you diff. Keep your team's institutional knowledge alive.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4">
+              <a
+                href="#installation"
+                class="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-semibold text-white transition-all duration-200 hover:opacity-90"
+                style="background-color: var(--accent-solid);"
+              >
+                Get Started
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </a>
+              <a
+                href="https://github.com/agencedebord/codefidence"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-semibold border transition-all duration-200 hover:border-[var(--accent)]"
+                style="color: var(--text-primary); border-color: var(--border);"
+              >
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                </svg>
+                View on GitHub
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: Terminal -->
+          <div class="hidden lg:block">
+            <HeroTerminal />
+          </div>
+        </div>
+
+        <!-- Terminal on mobile (below text) -->
+        <div class="lg:hidden mt-12">
+          <HeroTerminal />
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         PROBLEM / SOLUTION
+         ============================================ -->
+    <section class="section-padding border-t border-[var(--border)]" style="background-color: var(--bg-primary);">
+      <div class="container-narrow">
+        <div class="text-center mb-12" data-animate>
+          <h2 class="text-3xl md:text-4xl font-bold mb-4" style="color: var(--text-primary);">
+            The invisible knowledge problem
+          </h2>
+          <p class="text-lg max-w-2xl mx-auto" style="color: var(--text-secondary);">
+            Every project accumulates knowledge that lives outside the code.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6 lg:gap-8">
+          <!-- Problem -->
+          <div class="rounded-xl p-6 lg:p-8 border" data-animate style="background: color-mix(in srgb, var(--bg-card) 90%, #ef4444 10%); border-color: color-mix(in srgb, var(--border) 80%, #ef4444 20%);">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background-color: rgba(239, 68, 68, 0.15);">
+                <svg class="w-5 h-5 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z" />
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold" style="color: var(--text-primary);">The Problem</h3>
+            </div>
+            <ul class="space-y-3 text-sm" style="color: var(--text-secondary);">
+              <li class="flex items-start gap-2">
+                <span class="text-red-500 mt-0.5">&#x2717;</span>
+                <span>Critical knowledge lives in Notion, Slack, PR comments, and developers' heads</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-red-500 mt-0.5">&#x2717;</span>
+                <span>AI assistants "fix" intentional behavior they don't understand</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-red-500 mt-0.5">&#x2717;</span>
+                <span>New developers undo deliberate decisions and break things that looked broken</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-red-500 mt-0.5">&#x2717;</span>
+                <span>Knowledge leaves when people leave</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Solution -->
+          <div class="rounded-xl p-6 lg:p-8 border" data-animate style="background: color-mix(in srgb, var(--bg-card) 90%, var(--accent) 10%); border-color: var(--border-accent);">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background-color: var(--accent-glow);">
+                <svg class="w-5 h-5" style="color: var(--accent);" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold" style="color: var(--text-primary);">The Solution</h3>
+            </div>
+            <ul class="space-y-3 text-sm" style="color: var(--text-secondary);">
+              <li class="flex items-start gap-2">
+                <span style="color: var(--accent);" class="mt-0.5">&#x2713;</span>
+                <span>A <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">.wiki/</code> directory with structured memory items in your repo</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span style="color: var(--accent);" class="mt-0.5">&#x2713;</span>
+                <span>Exceptions, decisions, and business rules linked to the files they affect</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span style="color: var(--accent);" class="mt-0.5">&#x2713;</span>
+                <span>Context surfaced automatically before file edits via Claude Code hooks</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span style="color: var(--accent);" class="mt-0.5">&#x2713;</span>
+                <span>Changes checked against known decisions after every diff</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         HOW IT WORKS
+         ============================================ -->
+    <section id="how-it-works" class="section-padding border-t border-[var(--border)]" style="background-color: var(--bg-secondary);">
+      <div class="container-narrow">
+        <div class="text-center mb-12" data-animate>
+          <h2 class="text-3xl md:text-4xl font-bold mb-4" style="color: var(--text-primary);">
+            How it works
+          </h2>
+          <p class="text-lg max-w-2xl mx-auto" style="color: var(--text-secondary);">
+            codefidence operates at two critical moments in your workflow.
+          </p>
+        </div>
+        <FlowDiagram />
+      </div>
+    </section>
+
+    <!-- ============================================
+         FEATURES
+         ============================================ -->
+    <section id="features" class="section-padding border-t border-[var(--border)]" style="background-color: var(--bg-primary);">
+      <div class="container-narrow">
+        <div class="text-center mb-12" data-animate>
+          <h2 class="text-3xl md:text-4xl font-bold mb-4" style="color: var(--text-primary);">
+            Everything you need
+          </h2>
+          <p class="text-lg max-w-2xl mx-auto" style="color: var(--text-secondary);">
+            A complete toolkit for preserving and surfacing project knowledge.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
+          {features.map(feature => (
+            <FeatureCard
+              icon={feature.icon}
+              title={feature.title}
+              description={feature.description}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         INSTALLATION
+         ============================================ -->
+    <section id="installation" class="section-padding border-t border-[var(--border)]" style="background-color: var(--bg-secondary);">
+      <div class="container-narrow">
+        <div class="text-center mb-12" data-animate>
+          <h2 class="text-3xl md:text-4xl font-bold mb-4" style="color: var(--text-primary);">
+            Get started in 60 seconds
+          </h2>
+          <p class="text-lg max-w-2xl mx-auto" style="color: var(--text-secondary);">
+            No Rust toolchain needed. Install via npm and initialize in your project.
+          </p>
+        </div>
+
+        <div class="max-w-2xl mx-auto space-y-8">
+          <!-- Step 1: Install (tabbed) -->
+          <div data-animate>
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold text-white" style="background-color: var(--accent-solid);">1</div>
+              <h3 class="text-lg font-semibold" style="color: var(--text-primary);">Install</h3>
+            </div>
+
+            <!-- Tabs -->
+            <div class="install-tabs">
+              <div class="flex gap-1 mb-2 p-1 rounded-lg" style="background-color: var(--bg-tertiary);">
+                {installMethods.map((method, i) => (
+                  <button
+                    class="install-tab px-3 py-1.5 rounded-md text-xs font-medium transition-colors"
+                    data-tab={method.id}
+                    style={i === 0 ? `background-color: var(--accent-solid); color: white;` : `color: var(--text-secondary);`}
+                  >
+                    {method.label}
+                  </button>
+                ))}
+              </div>
+              {installMethods.map((method, i) => (
+                <div
+                  class="install-panel"
+                  data-panel={method.id}
+                  style={i !== 0 ? 'display: none;' : ''}
+                >
+                  <CodeBlock code={method.command} language="bash" />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <!-- Step 2: Initialize -->
+          <div data-animate>
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold text-white" style="background-color: var(--accent-solid);">2</div>
+              <h3 class="text-lg font-semibold" style="color: var(--text-primary);">Initialize in your project</h3>
+            </div>
+            <CodeBlock code="cd your-project&#10;codefidence init --full" language="bash" />
+            <p class="mt-3 text-sm" style="color: var(--text-tertiary);">
+              Scans your codebase, installs Claude Code hooks, patches CLAUDE.md, and installs slash commands.
+            </p>
+          </div>
+
+          <!-- Step 3: Review -->
+          <div data-animate>
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold text-white" style="background-color: var(--accent-solid);">3</div>
+              <h3 class="text-lg font-semibold" style="color: var(--text-primary);">See what was found</h3>
+            </div>
+            <CodeBlock code="codefidence status" language="bash" />
+            <p class="mt-3 text-sm" style="color: var(--text-tertiary);">
+              Review discovered domains, memory items, confidence levels, and coverage.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Install tabs script -->
+    <script is:inline>
+      document.querySelectorAll('.install-tabs').forEach(container => {
+        const tabs = container.querySelectorAll('.install-tab');
+        const panels = container.querySelectorAll('.install-panel');
+        tabs.forEach(tab => {
+          tab.addEventListener('click', () => {
+            const target = tab.dataset.tab;
+            tabs.forEach(t => {
+              t.style.backgroundColor = '';
+              t.style.color = 'var(--text-secondary)';
+            });
+            tab.style.backgroundColor = 'var(--accent-solid)';
+            tab.style.color = 'white';
+            panels.forEach(p => {
+              p.style.display = p.dataset.panel === target ? '' : 'none';
+            });
+          });
+        });
+      });
+    </script>
+
+    <!-- ============================================
+         COMMANDS
+         ============================================ -->
+    <section id="commands" class="section-padding border-t border-[var(--border)]" style="background-color: var(--bg-primary);">
+      <div class="container-narrow">
+        <div class="text-center mb-12" data-animate>
+          <h2 class="text-3xl md:text-4xl font-bold mb-4" style="color: var(--text-primary);">
+            Command reference
+          </h2>
+          <p class="text-lg max-w-2xl mx-auto" style="color: var(--text-secondary);">
+            A complete CLI for managing your project's knowledge base.
+          </p>
+        </div>
+
+        <div class="max-w-3xl mx-auto space-y-4">
+          {commandGroups.map(group => (
+            <details class="group rounded-xl border overflow-hidden" data-animate style="border-color: var(--border); background-color: var(--bg-card);">
+              <summary class="flex items-center justify-between p-4 cursor-pointer select-none hover:bg-[var(--bg-tertiary)] transition-colors">
+                <h3 class="font-semibold" style="color: var(--text-primary);">{group.name}</h3>
+                <svg class="w-5 h-5 transition-transform group-open:rotate-180" style="color: var(--text-tertiary);" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </summary>
+              <div class="px-4 pb-4">
+                <div class="space-y-3">
+                  {group.commands.map(cmd => (
+                    <div class="flex items-start gap-4 py-2 border-t" style="border-color: var(--border);">
+                      <code class="font-mono text-sm shrink-0 px-2 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">
+                        {cmd.name}{cmd.args ? ` ${cmd.args}` : ''}
+                      </code>
+                      <span class="text-sm" style="color: var(--text-secondary);">{cmd.description}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         CLAUDE CODE INTEGRATION
+         ============================================ -->
+    <section class="section-padding border-t border-[var(--border)]" style="background-color: var(--bg-secondary);">
+      <div class="container-narrow">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <!-- Left: Explanation -->
+          <div data-animate>
+            <div class="flex items-center gap-2 mb-4">
+              <Badge text="Integration" variant="accent" />
+            </div>
+            <h2 class="text-3xl md:text-4xl font-bold mb-6" style="color: var(--text-primary);">
+              Built for Claude Code
+            </h2>
+            <p class="text-lg mb-6" style="color: var(--text-secondary);">
+              codefidence installs two hooks that make Claude Code aware of your project's institutional knowledge.
+            </p>
+
+            <div class="space-y-4">
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 mt-0.5" style="background-color: var(--accent-glow);">
+                  <svg class="w-4 h-4" style="color: var(--accent);" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-semibold mb-1" style="color: var(--text-primary);">PreToolUse Hook</h3>
+                  <p class="text-sm" style="color: var(--text-secondary);">Before file edits, injects relevant memory items into the AI's context so it knows what to preserve.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 mt-0.5" style="background-color: var(--accent-glow);">
+                  <svg class="w-4 h-4" style="color: var(--accent);" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-semibold mb-1" style="color: var(--text-primary);">PostToolUse Hook</h3>
+                  <p class="text-sm" style="color: var(--text-secondary);">After a file write, flags potential wiki drift and warns when changes may violate documented decisions.</p>
+                </div>
+              </div>
+            </div>
+
+            <p class="mt-6 text-sm" style="color: var(--text-tertiary);">
+              Run <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">codefidence init --full</code> to set everything up automatically.
+            </p>
+          </div>
+
+          <!-- Right: Code example -->
+          <div data-animate>
+            <CodeBlock
+              code={`# Hooks installed in .claude/settings.json\n{\n  "hooks": {\n    "PreToolUse": [{\n      "matcher": "Edit|Write",\n      "command": "codefidence context --hook"\n    }],\n    "PostToolUse": [{\n      "matcher": "Edit|Write",\n      "command": "codefidence detect-drift --hook"\n    }]\n  }\n}`}
+              language="json"
+              filename=".claude/settings.json"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         CTA
+         ============================================ -->
+    <section class="section-padding border-t border-[var(--border)]" style="background-color: var(--bg-primary);">
+      <div class="container-narrow text-center">
+        <div data-animate>
+          <h2 class="text-3xl md:text-4xl font-bold mb-4" style="color: var(--text-primary);">
+            Ready to preserve your project's knowledge?
+          </h2>
+          <p class="text-lg mb-8 max-w-xl mx-auto" style="color: var(--text-secondary);">
+            Install codefidence in 60 seconds and stop losing institutional knowledge.
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-4">
+            <a
+              href="#installation"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-semibold text-white transition-all duration-200 hover:opacity-90"
+              style="background-color: var(--accent-solid);"
+            >
+              Get Started
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </a>
+            <a
+              href="/docs/"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-semibold border transition-all duration-200 hover:border-[var(--accent)]"
+              style="color: var(--text-primary); border-color: var(--border);"
+            >
+              Read the Docs
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>

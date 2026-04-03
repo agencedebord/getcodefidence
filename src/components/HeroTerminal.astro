@@ -1,0 +1,71 @@
+---
+// Hardcoded colors — terminal always looks the same regardless of theme
+// bg must be visually distinct from both dark page (#0B1120) and light page (#fff)
+const C = {
+  bg: '#1a2740',       // clearly distinct from dark page bg
+  border: '#3b5068',   // strong visible border
+  dimmed: '#8a96af',   // muted gray for labels/brackets
+  text: '#cbd5e1',     // default text — bright and readable
+  bright: '#f1f5f9',   // emphasized text (bold values)
+  accent: '#22d3ee',   // command highlight (cyan)
+};
+---
+
+<div class="mx-auto max-w-[600px]">
+  <div class="rounded-xl overflow-hidden shadow-2xl" style={`background-color: ${C.bg}; border: 1px solid ${C.border};`}>
+    <!-- Terminal chrome -->
+    <div class="flex items-center gap-2 px-4 py-3" style={`border-bottom: 1px solid ${C.border};`}>
+      <div class="flex gap-1.5">
+        <span class="h-3 w-3 rounded-full bg-red-500/80"></span>
+        <span class="h-3 w-3 rounded-full bg-yellow-500/80"></span>
+        <span class="h-3 w-3 rounded-full bg-green-500/80"></span>
+      </div>
+      <span class="ml-2 text-xs font-mono" style={`color: ${C.dimmed};`}>terminal</span>
+    </div>
+
+    <!-- Terminal content -->
+    <div class="p-5 font-mono text-sm leading-relaxed">
+      <!-- Command line -->
+      <p>
+        <span style={`color: ${C.dimmed};`}>$ </span><span style={`color: ${C.accent}; font-weight: 600;`}>codefidence context</span>
+        <span style={`color: ${C.text};`}> --file src/billing/invoice.ts</span>
+      </p>
+
+      <!-- Output header -->
+      <p class="mt-4">
+        <span style={`color: ${C.dimmed};`}>[codefidence]</span>
+        <span style={`color: ${C.text};`}> Domain: </span>
+        <span style={`color: ${C.bright}; font-weight: 600;`}>billing</span>
+        <span style={`color: ${C.dimmed};`}> (confidence: verified)</span>
+      </p>
+
+      <!-- Memory section -->
+      <p class="mt-4" style={`color: ${C.text};`}>Memory:</p>
+
+      <div class="mt-1 space-y-0.5 pl-2">
+        <p>
+          <span class="text-red-400 font-semibold">[exception]</span>
+          <span style={`color: ${C.text};`}> Client X uses legacy pricing</span>
+          <span class="ml-2" style={`color: ${C.dimmed};`}>[confirmed]</span>
+        </p>
+        <p>
+          <span class="text-amber-400 font-semibold">[decision]</span>
+          <span style={`color: ${C.text};`}>&nbsp; No dedup on imported rows</span>
+          <span class="ml-2" style={`color: ${C.dimmed};`}>[verified]</span>
+        </p>
+        <p>
+          <span class="text-emerald-400 font-semibold">[business]</span>
+          <span style={`color: ${C.text};`}>&nbsp; Invoice issued after sync</span>
+          <span class="ml-2" style={`color: ${C.dimmed};`}>[seen-in-code]</span>
+        </p>
+      </div>
+
+      <!-- Dependencies -->
+      <p class="mt-4">
+        <span style={`color: ${C.text};`}>Dependencies: </span>
+        <span style={`color: ${C.bright}; font-weight: 500;`}>payments</span><span style={`color: ${C.dimmed};`}>, </span>
+        <span style={`color: ${C.bright}; font-weight: 500;`}>taxes</span>
+      </p>
+    </div>
+  </div>
+</div>

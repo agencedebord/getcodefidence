@@ -1,0 +1,126 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import CodeBlock from '../../components/CodeBlock.astro';
+---
+
+<DocsLayout
+  title="Claude Code Integration"
+  description="How codefidence integrates with Claude Code through hooks, CLAUDE.md patching, and automatic context surfacing."
+  prev={{ href: '/docs/commands', label: 'Commands' }}
+  next={{ href: '/docs/configuration', label: 'Configuration' }}
+>
+  <h1 class="text-4xl font-bold mb-4" style="color: var(--text-primary);">Claude Code Integration</h1>
+  <p class="text-lg mb-8 leading-relaxed" style="color: var(--text-secondary);">
+    codefidence was built with Claude Code in mind. The integration hooks ensure that your AI assistant
+    gets the right context before every edit and catches drift after every write.
+  </p>
+
+  <!-- What init --full does -->
+  <h2 class="text-2xl font-bold mb-4 mt-12" style="color: var(--text-primary);">What <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">init --full</code> Does</h2>
+  <p class="mb-4 leading-relaxed" style="color: var(--text-secondary);">
+    The <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">--full</code> flag is the all-in-one setup.
+    It performs four steps in sequence:
+  </p>
+  <ol class="list-decimal pl-6 mb-4 space-y-2" style="color: var(--text-secondary);">
+    <li>Creates the <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">.wiki/</code> directory and scans the project to discover domains (same as <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">--scan</code>)</li>
+    <li>Installs Claude Code hooks (PreToolUse for context surfacing, PostToolUse for drift detection)</li>
+    <li>Patches CLAUDE.md with wiki instructions</li>
+    <li>Installs slash commands in <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">.claude/commands/</code></li>
+  </ol>
+  <CodeBlock code={`$ codefidence init --full
+
+✔ Created .wiki/ directory
+✔ Scanned project structure
+✔ Discovered 4 domains
+✔ Installed PreToolUse hook (context --hook)
+✔ Installed PostToolUse hook (detect-drift --hook)
+✔ Patched CLAUDE.md with wiki instructions
+✔ Installed slash commands`} language="bash" />
+
+  <!-- PreToolUse hook -->
+  <h2 class="text-2xl font-bold mb-4 mt-12" style="color: var(--text-primary);">PreToolUse Hook</h2>
+  <p class="mb-4 leading-relaxed" style="color: var(--text-secondary);">
+    The PreToolUse hook runs <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">codefidence context --hook</code> before
+    Claude Code performs file edits. It intercepts tool calls like <code class="font-mono text-xs">Edit</code>,
+    <code class="font-mono text-xs">Write</code>, and <code class="font-mono text-xs">MultiEdit</code>, extracts the target file path,
+    and returns relevant memory items as structured context.
+  </p>
+  <p class="mb-4 leading-relaxed" style="color: var(--text-secondary);">
+    This means Claude Code sees warnings like "never call processPayment twice" right before it
+    edits the payment service, without the developer needing to prompt for it.
+  </p>
+  <CodeBlock code={`# Hook configuration in .claude/settings.json
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "command": "codefidence context --hook"
+      }
+    ]
+  }
+}`} language="json" />
+
+  <!-- PostToolUse hook -->
+  <h2 class="text-2xl font-bold mb-4 mt-12" style="color: var(--text-primary);">PostToolUse Hook</h2>
+  <p class="mb-4 leading-relaxed" style="color: var(--text-secondary);">
+    The PostToolUse hook runs <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">codefidence detect-drift --hook</code>
+    after file writes. It compares the changes against active memory items and flags potential drift.
+  </p>
+  <p class="mb-4 leading-relaxed" style="color: var(--text-secondary);">
+    If a write violates a known exception or contradicts a business rule, the hook returns a warning
+    that Claude Code surfaces in the conversation.
+  </p>
+  <CodeBlock code={`{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "command": "codefidence detect-drift --hook"
+      }
+    ]
+  }
+}`} language="json" />
+
+  <!-- CLAUDE.md patching -->
+  <h2 class="text-2xl font-bold mb-4 mt-12" style="color: var(--text-primary);">CLAUDE.md Patching</h2>
+  <p class="mb-4 leading-relaxed" style="color: var(--text-secondary);">
+    The init process appends a section to your project's <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">CLAUDE.md</code>
+    that instructs Claude Code about the wiki's existence and how to use it. This includes:
+  </p>
+  <ul class="list-disc pl-6 mb-4 space-y-2" style="color: var(--text-secondary);">
+    <li>A pointer to the <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">.wiki/</code> directory</li>
+    <li>Instructions to check context before editing domain-sensitive files</li>
+    <li>The golden rule: if the wiki contradicts the code, the code wins</li>
+    <li>How to use slash commands for quick wiki lookups</li>
+  </ul>
+
+  <!-- When to install hooks -->
+  <h2 class="text-2xl font-bold mb-4 mt-12" style="color: var(--text-primary);">When to Install Hooks</h2>
+  <p class="mb-4 leading-relaxed" style="color: var(--text-secondary);">
+    Install hooks <strong>after</strong> you have useful memory items in the wiki. Hooks with an empty
+    wiki add overhead with no benefit. The recommended sequence:
+  </p>
+  <ol class="list-decimal pl-6 mb-4 space-y-2" style="color: var(--text-secondary);">
+    <li>Run <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">init --scan</code> and <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">generate-candidates</code></li>
+    <li>Promote and confirm at least 3-5 items in your most critical domain</li>
+    <li>Test with <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">context</code> and <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">check-diff</code> manually</li>
+    <li>Then install hooks: <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">codefidence init --hooks</code></li>
+  </ol>
+
+  <!-- Uninstalling -->
+  <h2 class="text-2xl font-bold mb-4 mt-12" style="color: var(--text-primary);">Uninstalling Hooks</h2>
+  <p class="mb-4 leading-relaxed" style="color: var(--text-secondary);">
+    To remove all hooks without deleting your wiki data:
+  </p>
+  <CodeBlock code={`$ codefidence uninstall-hooks
+
+✔ Removed PreToolUse hook
+✔ Removed PostToolUse hook
+✔ Cleaned CLAUDE.md patch
+✔ Wiki data in .wiki/ preserved`} language="bash" />
+  <p class="mt-4 mb-4 leading-relaxed" style="color: var(--text-secondary);">
+    Your memory items and domain notes remain intact. You can reinstall hooks at any time with
+    <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">init --hooks</code>.
+  </p>
+</DocsLayout>

@@ -1,0 +1,22 @@
+---
+interface Props {
+  icon: string;
+  title: string;
+  description: string;
+}
+
+const { icon, title, description } = Astro.props;
+---
+
+<div
+  class="group rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-6 transition-all duration-300 hover:border-[var(--border-accent)] hover:shadow-[0_0_24px_var(--accent-glow)]"
+  data-animate
+>
+  <div class="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-[var(--accent-glow)]">
+    <svg class="h-5 w-5 text-[var(--accent)]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" d={icon} />
+    </svg>
+  </div>
+  <h3 class="mb-2 font-sans text-base font-semibold text-[var(--text-primary)]">{title}</h3>
+  <p class="font-sans text-sm text-[var(--text-secondary)]">{description}</p>
+</div>

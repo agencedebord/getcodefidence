@@ -1,0 +1,187 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import CodeBlock from '../../components/CodeBlock.astro';
+---
+
+<DocsLayout
+  title="Memory Items"
+  description="Deep dive into codefidence memory items: types, confidence levels, sources, and YAML format."
+  prev={{ href: '/docs/when-to-use', label: 'When to Use' }}
+  next={{ href: '/docs/commands', label: 'Commands' }}
+>
+  <h1 class="text-4xl font-bold mb-4" style="color: var(--text-primary);">Memory Items</h1>
+  <p class="text-lg mb-8 leading-relaxed" style="color: var(--text-secondary);">
+    Memory items are the atomic unit of knowledge in codefidence. Each one captures a single piece
+    of context about your codebase that is not obvious from reading the source code alone.
+  </p>
+
+  <!-- YAML Format -->
+  <h2 class="text-2xl font-bold mb-4 mt-12" style="color: var(--text-primary);">YAML Format</h2>
+  <p class="mb-4 leading-relaxed" style="color: var(--text-secondary);">
+    Memory items live inside domain note files in your <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">.wiki/</code> directory.
+    Each domain note is a YAML file with front matter containing a <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">memory_items</code> array:
+  </p>
+  <CodeBlock code={`domain: billing
+description: Payment processing and subscription management
+memory_items:
+  - id: billing-001
+    type: exception
+    title: Never call processPayment twice for the same order
+    body: |
+      The Stripe API is not idempotent for payment intents by default.
+      Always check order.status before calling processPayment().
+      A duplicate call will charge the customer twice.
+    confidence: confirmed
+    status: active
+    sources:
+      - kind: file
+        ref: src/billing/checkout.ts
+        line: 42
+      - kind: comment
+        ref: src/billing/checkout.ts
+        line: 38
+    created: 2025-03-15
+    updated: 2025-03-20`} language="yaml" />
+
+  <!-- Types -->
+  <h2 class="text-2xl font-bold mb-4 mt-12" style="color: var(--text-primary);">Types</h2>
+  <p class="mb-4 leading-relaxed" style="color: var(--text-secondary);">
+    Every memory item has a type that determines when and how it gets surfaced:
+  </p>
+  <div class="overflow-x-auto mb-6">
+    <table class="w-full text-sm">
+      <thead>
+        <tr style="background-color: var(--bg-tertiary);">
+          <th class="text-left px-4 py-2 font-semibold" style="color: var(--text-primary);">Type</th>
+          <th class="text-left px-4 py-2 font-semibold" style="color: var(--text-primary);">Purpose</th>
+          <th class="text-left px-4 py-2 font-semibold" style="color: var(--text-primary);">Priority</th>
+        </tr>
+      </thead>
+      <tbody style="color: var(--text-secondary);">
+        <tr class="border-t border-[var(--border)]">
+          <td class="px-4 py-2"><code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">exception</code></td>
+          <td class="px-4 py-2">Dangerous gotchas, edge cases, things that break silently. The most critical type.</td>
+          <td class="px-4 py-2"><span class="font-semibold" style="color: #EF4444;">Highest</span></td>
+        </tr>
+        <tr class="border-t border-[var(--border)]">
+          <td class="px-4 py-2"><code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">decision</code></td>
+          <td class="px-4 py-2">Architectural choices and their rationale. Explains why the code is shaped the way it is.</td>
+          <td class="px-4 py-2"><span class="font-semibold" style="color: var(--accent);">High</span></td>
+        </tr>
+        <tr class="border-t border-[var(--border)]">
+          <td class="px-4 py-2"><code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">business_rule</code></td>
+          <td class="px-4 py-2">Domain logic that is not obvious from reading the code. Business constraints and invariants.</td>
+          <td class="px-4 py-2"><span class="font-semibold" style="color: #F59E0B;">Medium</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Confidence Levels -->
+  <h2 class="text-2xl font-bold mb-4 mt-12" style="color: var(--text-primary);">Confidence Levels</h2>
+  <p class="mb-4 leading-relaxed" style="color: var(--text-secondary);">
+    Confidence tracks how sure you are that a memory item is accurate. Items start at lower levels
+    and move up as they get validated:
+  </p>
+  <div class="overflow-x-auto mb-6">
+    <table class="w-full text-sm">
+      <thead>
+        <tr style="background-color: var(--bg-tertiary);">
+          <th class="text-left px-4 py-2 font-semibold" style="color: var(--text-primary);">Level</th>
+          <th class="text-left px-4 py-2 font-semibold" style="color: var(--text-primary);">Meaning</th>
+          <th class="text-left px-4 py-2 font-semibold" style="color: var(--text-primary);">Typical source</th>
+        </tr>
+      </thead>
+      <tbody style="color: var(--text-secondary);">
+        <tr class="border-t border-[var(--border)]">
+          <td class="px-4 py-2"><code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">confirmed</code></td>
+          <td class="px-4 py-2">Validated by a team member with domain knowledge</td>
+          <td class="px-4 py-2">Manual review, code review</td>
+        </tr>
+        <tr class="border-t border-[var(--border)]">
+          <td class="px-4 py-2"><code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">verified</code></td>
+          <td class="px-4 py-2">Verified against the current code by automated check</td>
+          <td class="px-4 py-2"><code class="font-mono text-xs">validate</code> command</td>
+        </tr>
+        <tr class="border-t border-[var(--border)]">
+          <td class="px-4 py-2"><code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">seen-in-code</code></td>
+          <td class="px-4 py-2">Observed pattern in the source code</td>
+          <td class="px-4 py-2">Code scan, candidate generation</td>
+        </tr>
+        <tr class="border-t border-[var(--border)]">
+          <td class="px-4 py-2"><code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">inferred</code></td>
+          <td class="px-4 py-2">Deduced from code structure but not explicitly stated</td>
+          <td class="px-4 py-2">AI analysis</td>
+        </tr>
+        <tr class="border-t border-[var(--border)]">
+          <td class="px-4 py-2"><code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">needs-validation</code></td>
+          <td class="px-4 py-2">Uncertain, requires human review before trusting</td>
+          <td class="px-4 py-2">Auto-generated candidates</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Sources -->
+  <h2 class="text-2xl font-bold mb-4 mt-12" style="color: var(--text-primary);">Sources</h2>
+  <p class="mb-4 leading-relaxed" style="color: var(--text-secondary);">
+    Each memory item can reference one or more sources that support it. Sources point back to the evidence:
+  </p>
+  <div class="overflow-x-auto mb-6">
+    <table class="w-full text-sm">
+      <thead>
+        <tr style="background-color: var(--bg-tertiary);">
+          <th class="text-left px-4 py-2 font-semibold" style="color: var(--text-primary);">Field</th>
+          <th class="text-left px-4 py-2 font-semibold" style="color: var(--text-primary);">Values</th>
+          <th class="text-left px-4 py-2 font-semibold" style="color: var(--text-primary);">Description</th>
+        </tr>
+      </thead>
+      <tbody style="color: var(--text-secondary);">
+        <tr class="border-t border-[var(--border)]">
+          <td class="px-4 py-2"><code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">kind</code></td>
+          <td class="px-4 py-2"><code class="font-mono text-xs">file</code>, <code class="font-mono text-xs">comment</code>, <code class="font-mono text-xs">doc</code></td>
+          <td class="px-4 py-2">Type of source evidence</td>
+        </tr>
+        <tr class="border-t border-[var(--border)]">
+          <td class="px-4 py-2"><code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">ref</code></td>
+          <td class="px-4 py-2">File path or URL</td>
+          <td class="px-4 py-2">Location of the evidence</td>
+        </tr>
+        <tr class="border-t border-[var(--border)]">
+          <td class="px-4 py-2"><code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">line</code></td>
+          <td class="px-4 py-2">Number (optional)</td>
+          <td class="px-4 py-2">Line number for file/comment sources</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Status -->
+  <h2 class="text-2xl font-bold mb-4 mt-12" style="color: var(--text-primary);">Status</h2>
+  <p class="mb-4 leading-relaxed" style="color: var(--text-secondary);">
+    Memory items have a lifecycle managed through their status field:
+  </p>
+  <ul class="list-disc pl-6 mb-4 space-y-2" style="color: var(--text-secondary);">
+    <li>
+      <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">active</code> &mdash;
+      Currently relevant. Surfaced in context lookups and checked during diffs.
+    </li>
+    <li>
+      <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">deprecated</code> &mdash;
+      No longer relevant but kept for history. Not surfaced in context lookups.
+    </li>
+  </ul>
+
+  <!-- Golden Rule -->
+  <h2 class="text-2xl font-bold mb-4 mt-12" style="color: var(--text-primary);">The Golden Rule</h2>
+  <div class="p-5 rounded-lg border border-[var(--border)] mb-6" style="background-color: var(--bg-card);">
+    <p class="leading-relaxed font-medium" style="color: var(--text-primary);">
+      If the wiki contradicts the code, the code wins.
+    </p>
+    <p class="mt-2 leading-relaxed" style="color: var(--text-secondary);">
+      Memory items describe the system. They are not a specification that the code must follow.
+      When you find a conflict, update or deprecate the memory item, do not change the code to
+      match the wiki.
+    </p>
+  </div>
+</DocsLayout>

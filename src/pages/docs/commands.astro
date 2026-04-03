@@ -1,0 +1,160 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import CodeBlock from '../../components/CodeBlock.astro';
+---
+
+<DocsLayout
+  title="Commands"
+  description="Full CLI reference for every codefidence command."
+  prev={{ href: '/docs/memory-items', label: 'Memory Items' }}
+  next={{ href: '/docs/claude-code', label: 'Claude Code' }}
+>
+  <h1 class="text-4xl font-bold mb-4" style="color: var(--text-primary);">Command Reference</h1>
+  <p class="text-lg mb-8 leading-relaxed" style="color: var(--text-secondary);">
+    Every codefidence command organized by category. Run
+    <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">codefidence --help</code>
+    for the full list or
+    <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">codefidence &lt;command&gt; --help</code>
+    for details on any specific command.
+  </p>
+
+  <!-- Read -->
+  <h2 class="text-2xl font-bold mb-4 mt-12" style="color: var(--text-primary);">Read</h2>
+  <p class="mb-4 leading-relaxed" style="color: var(--text-secondary);">
+    Commands that retrieve and surface knowledge from the wiki.
+  </p>
+
+  <h3 class="text-xl font-semibold mb-3 mt-8" style="color: var(--text-primary);">context</h3>
+  <p class="mb-3 leading-relaxed" style="color: var(--text-secondary);">
+    Surface relevant memory items for a given file or directory. This is the command you run
+    (or that hooks run for you) before editing code.
+  </p>
+  <CodeBlock code={`$ codefidence context src/billing/checkout.ts
+
+📋 billing-001 [exception] (confirmed)
+   Never call processPayment twice for the same order
+
+📋 billing-003 [business_rule] (verified)
+   Free-tier users cannot exceed $0 in charges`} language="bash" />
+
+  <h3 class="text-xl font-semibold mb-3 mt-8" style="color: var(--text-primary);">context --hook</h3>
+  <p class="mb-3 leading-relaxed" style="color: var(--text-secondary);">
+    Same as context but optimized for Claude Code PreToolUse hooks. Outputs structured JSON.
+  </p>
+
+  <h3 class="text-xl font-semibold mb-3 mt-8" style="color: var(--text-primary);">search</h3>
+  <p class="mb-3 leading-relaxed" style="color: var(--text-secondary);">
+    Full-text search across all memory items and domain notes.
+  </p>
+  <CodeBlock code={`$ codefidence search "idempotent"
+
+Found 2 results:
+  billing-001: Never call processPayment twice...
+  api-005: All POST endpoints must be idempotent...`} language="bash" />
+
+  <!-- Write -->
+  <h2 class="text-2xl font-bold mb-4 mt-12" style="color: var(--text-primary);">Write</h2>
+  <p class="mb-4 leading-relaxed" style="color: var(--text-secondary);">
+    Commands that add or modify memory items.
+  </p>
+
+  <h3 class="text-xl font-semibold mb-3 mt-8" style="color: var(--text-primary);">add</h3>
+  <p class="mb-3 leading-relaxed" style="color: var(--text-secondary);">
+    Add a new memory item to a domain interactively or with flags.
+  </p>
+
+  <h3 class="text-xl font-semibold mb-3 mt-8" style="color: var(--text-primary);">confirm</h3>
+  <p class="mb-3 leading-relaxed" style="color: var(--text-secondary);">
+    Upgrade a memory item's confidence to <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">confirmed</code>.
+    Use this after a team member has manually validated the item.
+  </p>
+  <CodeBlock code={`$ codefidence confirm billing-001
+✔ billing-001 confidence updated: seen-in-code → confirmed`} language="bash" />
+
+  <h3 class="text-xl font-semibold mb-3 mt-8" style="color: var(--text-primary);">deprecate</h3>
+  <p class="mb-3 leading-relaxed" style="color: var(--text-secondary);">
+    Mark a memory item as deprecated. The item stays in the file for history but is no longer surfaced.
+  </p>
+
+  <!-- Analyze -->
+  <h2 class="text-2xl font-bold mb-4 mt-12" style="color: var(--text-primary);">Analyze</h2>
+  <p class="mb-4 leading-relaxed" style="color: var(--text-secondary);">
+    Commands that compare the wiki against the actual code.
+  </p>
+
+  <h3 class="text-xl font-semibold mb-3 mt-8" style="color: var(--text-primary);">check-diff</h3>
+  <p class="mb-3 leading-relaxed" style="color: var(--text-secondary);">
+    Compare your current git diff against the wiki and flag any memory items that might be affected
+    by your changes. Run this before committing.
+  </p>
+  <CodeBlock code={`$ codefidence check-diff
+
+⚠ billing-001 may be affected by changes in src/billing/checkout.ts:45
+  "Never call processPayment twice for the same order"
+  → You modified the payment flow. Verify this exception still holds.
+
+✔ No other conflicts detected.`} language="bash" />
+
+  <h3 class="text-xl font-semibold mb-3 mt-8" style="color: var(--text-primary);">detect-drift</h3>
+  <p class="mb-3 leading-relaxed" style="color: var(--text-secondary);">
+    Detect when code changes have drifted away from what the wiki describes.
+    Used by the PostToolUse hook.
+  </p>
+
+  <h3 class="text-xl font-semibold mb-3 mt-8" style="color: var(--text-primary);">validate</h3>
+  <p class="mb-3 leading-relaxed" style="color: var(--text-secondary);">
+    Check all active memory items against the current codebase. Reports stale, broken, or
+    inconsistent items.
+  </p>
+
+  <!-- Maintain -->
+  <h2 class="text-2xl font-bold mb-4 mt-12" style="color: var(--text-primary);">Maintain</h2>
+  <p class="mb-4 leading-relaxed" style="color: var(--text-secondary);">
+    Commands for wiki hygiene and lifecycle management.
+  </p>
+
+  <!-- Candidates -->
+  <h2 class="text-2xl font-bold mb-4 mt-12" style="color: var(--text-primary);">Candidates</h2>
+  <p class="mb-4 leading-relaxed" style="color: var(--text-secondary);">
+    Commands for working with auto-generated candidate items.
+  </p>
+
+  <h3 class="text-xl font-semibold mb-3 mt-8" style="color: var(--text-primary);">generate-candidates</h3>
+  <p class="mb-3 leading-relaxed" style="color: var(--text-secondary);">
+    Analyze the codebase and generate candidate memory items. Writes to
+    <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">_candidates.md</code>.
+  </p>
+
+  <h3 class="text-xl font-semibold mb-3 mt-8" style="color: var(--text-primary);">promote</h3>
+  <p class="mb-3 leading-relaxed" style="color: var(--text-secondary);">
+    Promote a candidate into a real memory item in its target domain.
+  </p>
+  <CodeBlock code={`$ codefidence promote candidate-3
+✔ Promoted "Stripe webhook signature validation" to auth domain`} language="bash" />
+
+  <h3 class="text-xl font-semibold mb-3 mt-8" style="color: var(--text-primary);">reject</h3>
+  <p class="mb-3 leading-relaxed" style="color: var(--text-secondary);">
+    Reject a candidate that is not relevant or accurate.
+  </p>
+
+  <!-- Hooks -->
+  <h2 class="text-2xl font-bold mb-4 mt-12" style="color: var(--text-primary);">Hooks</h2>
+  <p class="mb-4 leading-relaxed" style="color: var(--text-secondary);">
+    Commands for managing Claude Code integration hooks.
+  </p>
+
+  <h3 class="text-xl font-semibold mb-3 mt-8" style="color: var(--text-primary);">init</h3>
+  <p class="mb-3 leading-relaxed" style="color: var(--text-secondary);">
+    Initialize the wiki directory. Use with flags:
+  </p>
+  <ul class="list-disc pl-6 mb-4 space-y-2" style="color: var(--text-secondary);">
+    <li><code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">--scan</code> &mdash; Scan the project and discover domains</li>
+    <li><code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">--hooks</code> &mdash; Install Claude Code hooks</li>
+    <li><code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background-color: var(--accent-glow); color: var(--accent);">--full</code> &mdash; All of the above plus CLAUDE.md patching and slash commands</li>
+  </ul>
+
+  <h3 class="text-xl font-semibold mb-3 mt-8" style="color: var(--text-primary);">uninstall-hooks</h3>
+  <p class="mb-3 leading-relaxed" style="color: var(--text-secondary);">
+    Remove all Claude Code hooks and undo CLAUDE.md patches. Leaves the wiki data intact.
+  </p>
+</DocsLayout>

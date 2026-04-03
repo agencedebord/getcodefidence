@@ -1,0 +1,75 @@
+---
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+const sections = [
+  {
+    title: 'Getting Started',
+    links: [
+      { href: '/docs/', label: 'Overview' },
+      { href: '/docs/getting-started', label: 'Getting Started' },
+      { href: '/docs/when-to-use', label: 'When to Use' },
+    ],
+  },
+  {
+    title: 'Core Concepts',
+    links: [
+      { href: '/docs/memory-items', label: 'Memory Items' },
+      { href: '/docs/commands', label: 'Commands' },
+    ],
+  },
+  {
+    title: 'Integration',
+    links: [
+      { href: '/docs/claude-code', label: 'Claude Code' },
+      { href: '/docs/configuration', label: 'Configuration' },
+    ],
+  },
+  {
+    title: 'Guides',
+    links: [
+      { href: '/docs/team-workflow', label: 'Team Workflow' },
+    ],
+  },
+];
+
+function isActive(href: string, current: string): boolean {
+  const normalizedCurrent = current.endsWith('/') ? current : current + '/';
+  const normalizedHref = href.endsWith('/') ? href : href + '/';
+  return normalizedCurrent === normalizedHref;
+}
+---
+
+<nav class="docs-sidebar" aria-label="Documentation navigation">
+  {sections.map((section) => (
+    <div class="mb-6">
+      <h4 class="text-xs uppercase font-semibold tracking-wider mb-2" style="color: var(--text-tertiary);">
+        {section.title}
+      </h4>
+      <ul class="space-y-1">
+        {section.links.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class:list={[
+                'block text-sm px-3 py-1.5 rounded-md transition-colors duration-150',
+                isActive(link.href, currentPath)
+                  ? 'font-medium'
+                  : 'hover:text-[var(--accent)]',
+              ]}
+              style={isActive(link.href, currentPath)
+                ? 'color: var(--accent); background-color: var(--accent-glow);'
+                : 'color: var(--text-secondary);'}
+              aria-current={isActive(link.href, currentPath) ? 'page' : undefined}
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</nav>
